@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="9NsJr5tlK3g1okmXgc5CZLc4kokOQBGNrLrbIFQr1-U" />
+<title>Services & Pricing | All Metro TrueView</title>
+<meta name="description" content="Window cleaning, gutter cleaning, and pressure washing services with transparent pricing in Isanti and Anoka County, Minnesota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d2b4a;
+    --ink-soft: #1a426e;
+    --teal: #0070bc;
+    --teal-deep: #005691;
+    --gold: #ff8c00;
+    --paper: #f8f9fa;
+    --paper-deep: #e9ecef;
+    --white: #ffffff;
+    --text: #333333;
+    --text-soft: #555555;
+    --display: 'Fraunces', serif;
+    --body: 'Public Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --maxw: 1180px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    color: var(--text);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; color: var(--ink); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px; height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(13, 43, 74, 0.08);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 28px;
+    max-width: var(--maxw); margin: 0 auto;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--display);
+    font-weight: 700; font-size: 22px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: linear-gradient(160deg, var(--teal), var(--teal-deep));
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-mark svg { width: 18px; height: 18px; }
+  .nav-links {
+    display: flex; gap: 30px; list-style: none; margin: 0; padding: 0;
+    font-size: 14.5px; font-weight: 600;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--ink-soft);
+    padding-bottom: 2px; border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .nav-links a:hover { color: var(--teal-deep); border-color: var(--gold); }
+  .nav-cta { display: flex; align-items: center; gap: 16px; }
+  .call-pill {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--ink);
+    padding: 10px 18px;
+    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .call-pill:hover { background: var(--teal-deep); transform: translateY(-1px); }
+
+  /* Hero */
+  .hero {
+    padding: 76px 0 40px;
+    background: linear-gradient(135deg, rgba(0, 112, 188, 0.05) 0%, rgba(255, 140, 0, 0.03) 100%);
+  }
+  .hero h1 {
+    font-size: clamp(36px, 4.6vw, 52px);
+    line-height: 1.1;
+    margin: 24px 0;
+  }
+  .hero p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text-soft);
+    max-width: 600px;
+  }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  .section-head {
+    max-width: 700px;
+    margin-bottom: 52px;
+  }
+  .section-head h2 {
+    font-size: clamp(28px, 3.2vw, 40px);
+    margin-top: 14px;
+    line-height: 1.15;
+  }
+  .section-head p {
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+
+  /* Service Cards Grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid rgba(13, 43, 74, 0.1);
+    border-radius: 12px;
+    padding: 32px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(13, 43, 74, 0.12);
+    border-color: var(--teal);
+  }
+  .service-card h3 {
+    font-size: 21px;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .service-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .info-item {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(13, 43, 74, 0.08);
+  }
+  .info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .info-label {
+    font-size: 13px;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .info-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--teal-deep);
+  }
+  .service-description {
+    font-size: 14.5px;
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
+    color: var(--white);
+    text-align: center;
+    border-radius: 16px;
+    padding: 60px 40px;
+    margin: 60px 0;
+  }
+  .cta-section h2 {
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .cta-section p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 17px;
+    margin-bottom: 28px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 16px 32px;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(255, 140, 0, 0.3);
+    transition: transform .2s ease, box-shadow .2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(255, 140, 0, 0.4);
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 36px 0 30px;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .footer-row .brand {
+    color: var(--white);
+    font-weight: bold;
+    font-size: 16px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color .2s ease;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* Sticky mobile call */
+  .sticky-call {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: var(--ink);
+    padding: 14px 20px;
+    text-align: center;
+  }
+  .sticky-call a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    section { padding: 60px 0; }
+    .sticky-call { display: block; }
+    body { padding-bottom: 64px; }
+    .cta-section { padding: 40px 24px; }
+  }
+  @media (max-width: 560px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .nav-cta .call-pill span.long { display: none; }
+    .footer-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="/" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="#FCFDFC" stroke-width="1.4"/><path d="M12 4v16M4 12h16" stroke="#FCFDFC" stroke-width="1.4"/></svg>
+      </span>
+      All Metro TrueView
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/services">Pricing</a></li>
+      <li><a href="/#process">How it works</a></li>
+      <li><a href="/#area">Service area</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+17633029712" class="call-pill">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63a2 2 0 0 1 2-2.18h3.15a2 2 0 0 1 2 1.36 12.04 12.04 0 0 0 .66 2.73 2 2 0 0 1-.54 2.94l-2.41 1.9a16 16 0 0 0 6 6l1.9-2.41a2 2 0 0 1 2.94-.54 12.04 12.04 0 0 0 2.73.66 2 2 0 0 1 1.36 2z"/></svg>
+        <span class="long">(763) 302-9712</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Transparent pricing</span>
+      <h1>Services & Pricing</h1>
+      <p>Clear, upfront rates for all exterior cleaning services. No hidden fees, no surprises — just honest pricing based on your home's needs.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Window cleaning</span>
+        <h2>Professional window cleaning by type</h2>
+      </div>
+
+      <div class="services-grid">
+        <!-- Interior Windows -->
+        <div class="service-card">
+          <h3>Interior Window Cleaning</h3>
+          <p class="service-description">All interior windows cleaned to perfection — glass, frames, and sills included.</p>
+          <div class="service-info">
+            <div class="info-item">
+              <div class="info-label">Rate per window</div>
+              <div class="info-value">$10</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Minimum</div>
+              <div class="info-value">10 windows or $100</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exterior Windows -->
+        <div class="service-card">
+          <h3>Exterior Window Cleaning</h3>
+          <p class="service-description">Streak-free exterior glass with frames and sills cleaned thoroughly.</p>
+          <div class="service-info">
+            <div class="info-item">
+              <div class="info-label">Rate per window</div>
+              <div class="info-value">$14</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Minimum</div>
+              <div class="info-value">10 windows or $150</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Both -->
+        <div class="service-card">
+          <h3>Interior + Exterior</h3>
+          <p class="service-description">Complete window cleaning inside and out for a truly clean home.</p>
+          <div class="service-info">
+            <div class="info-item">
+              <div class="info-label">Rate per window</div>
+              <div class="info-value">$22</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Minimum</div>
+              <div class="info-value">8 windows or $180</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUTTER CLEANING -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Gutter maintenance</span>
+        <h2>Gutter cleaning priced by linear foot</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Gutter Cleaning</h3>
+          <p class="service-description">Debris removal, downspout clearing, and gutter inspection to prevent water damage.</p>
+          <div class="service-info">
+            <div class="info-item">
+              <div class="info-label">Rate per linear foot</div>
+              <div class="info-value">$1.50</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Minimum</div>
+              <div class="info-value">$125</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Average home</div>
+              <div class="info-value">~$190-225</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESSURE WASHING -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Exterior cleaning</span>
+        <h2>Pressure washing priced by square foot</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Pressure Washing</h3>
+          <p class="service-description">Driveways, patios, siding, and walkways — years of grime removed safely.</p>
+          <div class="service-info">
+            <div class="info-item">
+              <div class="info-label">Rate per sq ft</div>
+              <div class="info-value">$0.50</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Minimum</div>
+              <div class="info-value">$150</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Example: 300 sq ft driveway</div>
+              <div class="info-value">$150</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="wrap">
+    <div class="cta-section">
+      <h2>Ready to get started?</h2>
+      <p>Contact us today for a free, no-obligation estimate. We'll assess your specific needs and provide transparent pricing with no surprises.</p>
+      <a href="tel:+17633029712" class="btn-primary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63a2 2 0 0 1 2-2.18h3.15a2 2 0 0 1 2 1.36 12.04 12.04 0 0 0 .66 2.73 2 2 0 0 1-.54 2.94l-2.41 1.9a16 16 0 0 0 6 6l1.9-2.41a2 2 0 0 1 2.94-.54 12.04 12.04 0 0 0 2.73.66 2 2 0 0 1 1.36 2z"/></svg>
+        Call (763) 302-9712
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span class="brand">All Metro TrueView</span>
+    <ul class="footer-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="mailto:allmetrotrueview@outlook.com">Email Us</a></li>
+      <li><a href="tel:+17633029712">(763) 302-9712</a></li>
+    </ul>
+    <span>&copy; 2026 All Metro TrueView. Isanti &amp; Anoka County, MN.</span>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a href="tel:+17633029712">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63a2 2 0 0 1 2-2.18h3.15a2 2 0 0 1 2 1.36 12.04 12.04 0 0 0 .66 2.73 2 2 0 0 1-.54 2.94l-2.41 1.9a16 16 0 0 0 6 6l1.9-2.41a2 2 0 0 1 2.94-.54 12.04 12.04 0 0 0 2.73.66 2 2 0 0 1 1.36 2z"/></svg>
+    Call Now
+  </a>
+</div>
+
+</body>
+</html>
