@@ -146,70 +146,90 @@
     margin-top: 14px;
   }
 
-  /* Service Cards Grid */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-  }
-  .service-card {
+  /* Pricing Table */
+  .pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
     background: var(--white);
-    border: 1px solid rgba(13, 43, 74, 0.1);
     border-radius: 12px;
-    padding: 32px;
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(13, 43, 74, 0.08);
   }
-  .service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 24px 48px rgba(13, 43, 74, 0.12);
-    border-color: var(--teal);
+  .pricing-table thead {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
+    color: var(--white);
   }
-  .service-card h3 {
-    font-size: 21px;
-    margin-bottom: 18px;
-    color: var(--ink);
-  }
-  .service-info {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .info-item {
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(13, 43, 74, 0.08);
-  }
-  .info-item:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-  .info-label {
-    font-size: 13px;
-    color: var(--text-soft);
-    text-transform: uppercase;
+  .pricing-table th {
+    padding: 18px 20px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 14px;
     letter-spacing: 0.05em;
-    font-weight: 600;
-    margin-bottom: 6px;
   }
-  .info-value {
-    font-size: 18px;
+  .pricing-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(13, 43, 74, 0.08);
+    font-size: 15px;
+  }
+  .pricing-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .pricing-table tbody tr:hover {
+    background: rgba(0, 112, 188, 0.03);
+  }
+  .price-value {
     font-weight: 700;
     color: var(--teal-deep);
-  }
-  .service-description {
-    font-size: 14.5px;
-    color: var(--text-soft);
-    line-height: 1.6;
-    margin-bottom: 20px;
+    font-size: 17px;
   }
 
-  /* CTA */
+  /* Service Section */
+  .service-section {
+    margin: 60px 0;
+  }
+  .service-section h2 {
+    font-size: 28px;
+    margin-bottom: 28px;
+    margin-top: 0;
+  }
+
+  /* Additional Services List */
+  .services-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .service-item {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(13, 43, 74, 0.08);
+  }
+  .service-item h4 {
+    margin: 0 0 8px 0;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  .service-item p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 15px;
+  }
+  .service-price {
+    color: var(--teal-deep);
+    font-weight: 700;
+  }
+
+  /* CTA Section */
   .cta-section {
     background: linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
     color: var(--white);
     text-align: center;
     border-radius: 16px;
     padding: 60px 40px;
-    margin: 60px 0;
+    margin: 80px 0 60px;
   }
   .cta-section h2 {
     color: var(--white);
@@ -306,9 +326,12 @@
     .sticky-call { display: block; }
     body { padding-bottom: 64px; }
     .cta-section { padding: 40px 24px; }
+    .pricing-table th, .pricing-table td { padding: 14px 12px; font-size: 14px; }
   }
   @media (max-width: 560px) {
-    .services-grid { grid-template-columns: 1fr; }
+    .pricing-table { font-size: 13px; }
+    .pricing-table th, .pricing-table td { padding: 12px 8px; }
+    .services-list { grid-template-columns: 1fr; }
     .nav-cta .call-pill span.long { display: none; }
     .footer-row { flex-direction: column; align-items: flex-start; }
   }
@@ -325,14 +348,14 @@
       All Metro TrueView
     </a>
     <ul class="nav-links">
+      <li><a href="/">Home</a></li>
       <li><a href="/#services">Services</a></li>
       <li><a href="/services">Pricing</a></li>
-      <li><a href="/#process">How it works</a></li>
       <li><a href="/#area">Service area</a></li>
     </ul>
     <div class="nav-cta">
       <a href="tel:+17633029712" class="call-pill">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63a2 2 0 0 1 2-2.18h3.15a2 2 0 0 1 2 1.36 12.04 12.04 0 0 0 .66 2.73 2 2 0 0 1-.54 2.94l-2.41 1.9a16 16 0 0 0 6 6l1.9-2.41a2 2 0 0 1 2.94-.54 12.04 12.04 0 0 0 2.73.66 2 2 0 0 1 1.36 2z"/></svg>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 0 8.63 3.07 19.5 19.5 0 0 0 6-6 19.79 19.79 0 0 0-8.63-3.07 19.5 19.5 0 0 0-6 6 19.79 19.79 0 0 0 8.63 3.07 19.5 19.5 0 0 0 6-6z"/></svg>
         <span class="long">(763) 302-9712</span>
       </a>
     </div>
@@ -344,66 +367,74 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">Transparent pricing</span>
+      <span class="eyebrow">Transparent Pricing</span>
       <h1>Services & Pricing</h1>
       <p>Clear, upfront rates for all exterior cleaning services. No hidden fees, no surprises — just honest pricing based on your home's needs.</p>
     </div>
   </section>
 
-  <!-- SERVICES -->
+  <!-- WINDOW CLEANING PRICING -->
   <section>
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Window cleaning</span>
-        <h2>Professional window cleaning by type</h2>
-      </div>
+      <div class="service-section">
+        <h2>Window Cleaning Pricing</h2>
+        
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th style="text-align: right;">Standard Window</th>
+              <th style="text-align: right;">Large Picture Window</th>
+              <th style="text-align: right;">French Pane (per side)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Exterior Only</td>
+              <td style="text-align: right;"><span class="price-value">$12</span></td>
+              <td style="text-align: right;">$25</td>
+              <td style="text-align: right;">$20</td>
+            </tr>
+            <tr>
+              <td>Interior Only</td>
+              <td style="text-align: right;"><span class="price-value">$12</span></td>
+              <td style="text-align: right;">$25</td>
+              <td style="text-align: right;">$20</td>
+            </tr>
+            <tr>
+              <td>Interior + Exterior</td>
+              <td style="text-align: right;"><span class="price-value">$20</span></td>
+              <td style="text-align: right;">$40</td>
+              <td style="text-align: right;">$35</td>
+            </tr>
+          </tbody>
+        </table>
 
-      <div class="services-grid">
-        <!-- Interior Windows -->
-        <div class="service-card">
-          <h3>Interior Window Cleaning</h3>
-          <p class="service-description">All interior windows cleaned to perfection — glass, frames, and sills included.</p>
-          <div class="service-info">
-            <div class="info-item">
-              <div class="info-label">Rate per window</div>
-              <div class="info-value">$10</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Minimum</div>
-              <div class="info-value">10 windows or $100</div>
-            </div>
+        <h3 style="margin-top: 40px; margin-bottom: 20px;">Additional Window Services</h3>
+        <div class="services-list">
+          <div class="service-item">
+            <h4>Screens</h4>
+            <p><span class="service-price">$5</span> each</p>
           </div>
-        </div>
-
-        <!-- Exterior Windows -->
-        <div class="service-card">
-          <h3>Exterior Window Cleaning</h3>
-          <p class="service-description">Streak-free exterior glass with frames and sills cleaned thoroughly.</p>
-          <div class="service-info">
-            <div class="info-item">
-              <div class="info-label">Rate per window</div>
-              <div class="info-value">$14</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Minimum</div>
-              <div class="info-value">10 windows or $150</div>
-            </div>
+          <div class="service-item">
+            <h4>Track Cleaning</h4>
+            <p><span class="service-price">$6</span> per window</p>
           </div>
-        </div>
-
-        <!-- Both -->
-        <div class="service-card">
-          <h3>Interior + Exterior</h3>
-          <p class="service-description">Complete window cleaning inside and out for a truly clean home.</p>
-          <div class="service-info">
-            <div class="info-item">
-              <div class="info-label">Rate per window</div>
-              <div class="info-value">$22</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Minimum</div>
-              <div class="info-value">8 windows or $180</div>
-            </div>
+          <div class="service-item">
+            <h4>Hard Water Removal</h4>
+            <p><span class="service-price">$20</span> per window</p>
+          </div>
+          <div class="service-item">
+            <h4>Storm Windows</h4>
+            <p><span class="service-price">+$10</span> per window</p>
+          </div>
+          <div class="service-item">
+            <h4>Skylights</h4>
+            <p><span class="service-price">$30</span> each</p>
+          </div>
+          <div class="service-item">
+            <h4>Second-Story Windows</h4>
+            <p>Included if accessible; <span class="service-price">+$5</span> if extra ladder work required</p>
           </div>
         </div>
       </div>
@@ -411,32 +442,34 @@
   </section>
 
   <!-- GUTTER CLEANING -->
-  <section>
+  <section style="background: var(--paper-deep);">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Gutter maintenance</span>
-        <h2>Gutter cleaning priced by linear foot</h2>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card">
-          <h3>Gutter Cleaning</h3>
-          <p class="service-description">Debris removal, downspout clearing, and gutter inspection to prevent water damage.</p>
-          <div class="service-info">
-            <div class="info-item">
-              <div class="info-label">Rate per linear foot</div>
-              <div class="info-value">$1.50</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Minimum</div>
-              <div class="info-value">$125</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Average home</div>
-              <div class="info-value">~$190-225</div>
-            </div>
-          </div>
-        </div>
+      <div class="service-section">
+        <h2>Gutter Cleaning Pricing</h2>
+        
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th style="text-align: right;">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gutter Cleaning (per linear foot)</td>
+              <td style="text-align: right;"><span class="price-value">$1.50</span></td>
+            </tr>
+            <tr>
+              <td>Minimum service</td>
+              <td style="text-align: right;"><span class="price-value">$125</span></td>
+            </tr>
+            <tr>
+              <td>Average home (150-175 linear feet)</td>
+              <td style="text-align: right;"><span class="price-value">$190–$225</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="color: var(--text-soft); font-size: 15px; margin-top: 20px;">Includes debris removal, downspout clearing, and gutter inspection to prevent water damage before Minnesota winters.</p>
       </div>
     </div>
   </section>
@@ -444,30 +477,61 @@
   <!-- PRESSURE WASHING -->
   <section>
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Exterior cleaning</span>
-        <h2>Pressure washing priced by square foot</h2>
+      <div class="service-section">
+        <h2>Pressure Washing Pricing</h2>
+        
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th style="text-align: right;">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pressure Washing (per sq ft)</td>
+              <td style="text-align: right;"><span class="price-value">$0.50</span></td>
+            </tr>
+            <tr>
+              <td>Minimum service</td>
+              <td style="text-align: right;"><span class="price-value">$150</span></td>
+            </tr>
+            <tr>
+              <td>Example: 300 sq ft driveway</td>
+              <td style="text-align: right;"><span class="price-value">$150</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="color: var(--text-soft); font-size: 15px; margin-top: 20px;">Driveways, patios, siding, and walkways — years of grime removed safely.</p>
       </div>
+    </div>
+  </section>
 
-      <div class="services-grid">
-        <div class="service-card">
-          <h3>Pressure Washing</h3>
-          <p class="service-description">Driveways, patios, siding, and walkways — years of grime removed safely.</p>
-          <div class="service-info">
-            <div class="info-item">
-              <div class="info-label">Rate per sq ft</div>
-              <div class="info-value">$0.50</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Minimum</div>
-              <div class="info-value">$150</div>
-            </div>
-            <div class="info-item">
-              <div class="info-label">Example: 300 sq ft driveway</div>
-              <div class="info-value">$150</div>
-            </div>
-          </div>
-        </div>
+  <!-- ROOF SOFT WASHING -->
+  <section style="background: var(--paper-deep);">
+    <div class="wrap">
+      <div class="service-section">
+        <h2>Roof Soft Washing Pricing</h2>
+        
+        <table class="pricing-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th style="text-align: right;">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Roof Soft Washing (per sq ft)</td>
+              <td style="text-align: right;"><span class="price-value">$0.75</span></td>
+            </tr>
+            <tr>
+              <td>Minimum service</td>
+              <td style="text-align: right;"><span class="price-value">$200</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="color: var(--text-soft); font-size: 15px; margin-top: 20px;">Low-pressure treatment that clears moss and streaks without stressing shingles.</p>
       </div>
     </div>
   </section>
@@ -478,7 +542,7 @@
       <h2>Ready to get started?</h2>
       <p>Contact us today for a free, no-obligation estimate. We'll assess your specific needs and provide transparent pricing with no surprises.</p>
       <a href="tel:+17633029712" class="btn-primary">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63a2 2 0 0 1 2-2.18h3.15a2 2 0 0 1 2 1.36 12.04 12.04 0 0 0 .66 2.73 2 2 0 0 1-.54 2.94l-2.41 1.9a16 16 0 0 0 6 6l1.9-2.41a2 2 0 0 1 2.94-.54 12.04 12.04 0 0 0 2.73.66 2 2 0 0 1 1.36 2z"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 0 8.63 3.07 19.5 19.5 0 0 0 6-6 19.79 19.79 0 0 0-8.63-3.07 19.5 19.5 0 0 0-6 6 19.79 19.79 0 0 0 8.63 3.07 19.5 19.5 0 0 0 6-6z"/></svg>
         Call (763) 302-9712
       </a>
     </div>
@@ -491,7 +555,7 @@
     <span class="brand">All Metro TrueView</span>
     <ul class="footer-links">
       <li><a href="/">Home</a></li>
-      <li><a href="/services">Services</a></li>
+      <li><a href="/services">Services & Pricing</a></li>
       <li><a href="mailto:allmetrotrueview@outlook.com">Email Us</a></li>
       <li><a href="tel:+17633029712">(763) 302-9712</a></li>
     </ul>
@@ -501,7 +565,7 @@
 
 <div class="sticky-call">
   <a href="tel:+17633029712">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63a2 2 0 0 1 2-2.18h3.15a2 2 0 0 1 2 1.36 12.04 12.04 0 0 0 .66 2.73 2 2 0 0 1-.54 2.94l-2.41 1.9a16 16 0 0 0 6 6l1.9-2.41a2 2 0 0 1 2.94-.54 12.04 12.04 0 0 0 2.73.66 2 2 0 0 1 1.36 2z"/></svg>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 0 8.63 3.07 19.5 19.5 0 0 0 6-6 19.79 19.79 0 0 0-8.63-3.07 19.5 19.5 0 0 0-6 6 19.79 19.79 0 0 0 8.63 3.07 19.5 19.5 0 0 0 6-6z"/></svg>
     Call Now
   </a>
 </div>
